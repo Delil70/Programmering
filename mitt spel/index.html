@@ -13,28 +13,48 @@
     var player = { x: 100, y: 100, size: 10, color: "blue"};
     var poang = 0;
     var coins = [];
-    var coinCollected = false;
     var zombie = [];
     var liv = 3;
+    var gameOver = false;
+    var speedBoost = {
+    x: random(50, totalWidth - 50),
+    y: random(50, totalHeight - 50)
+      };
+    var boostActive = false;
+    var boostTimer = 0;
     
 
-    //
+    //placerar alla coins
     for (var i = 0; i < 10; i++) {
         coins.push( 
         {x: random(50, totalWidth - 50),y: random(50, totalHeight - 50)});
 }
+
+  //placerar alla zombies och hastigheten på alla zombies 
     for (var i = 0; i < 10; i++) {
          zombie.push(
-         {x: random(50, totalWidth - 50),y: random(50, totalHeight - 50)});
+         {x: random(50, totalWidth - 50),y: random(50, totalHeight - 50),
+          speed: random(1, 4)
+         });
+         
       
     }
-
-     var collectedCoins = [];
-
+    
     //update körs varje bildruta
     function update() {
       //rectangle(0, 0, 800, 600, "red");
       fill("Green")
+
+      // om du tappar alla dina liv är spelet slut 
+      if (liv <= 0) {
+        gameOver = true;
+    }
+     //  game over skrämen landar i  mitten 
+    if (gameOver) {
+        fill("red");
+        text(700, 400, 50, "GAME OVER", "Black");
+        return;
+    }
       
       
 
@@ -86,6 +106,27 @@
               liv = liv - 1;
           }
         }
+
+        // Gör så att zombies rör sig och följer efter mig
+         for (var i = 0; i < zombie.length; i++) {
+
+        if (zombie[i].x < player.x) {
+            zombie[i].x += zombie[i].speed;
+        }
+
+        if (zombie[i].x > player.x) {
+            zombie[i].x -= zombie[i].speed;
+        }
+
+        if (zombie[i].y < player.y) {
+            zombie[i].y += zombie[i].speed;
+        }
+
+        if (zombie[i].y > player.y) {
+            zombie[i].y -= zombie[i].speed;
+        }
+
+    }
       //Spelaren
       circle(player.x, player.y, player.size, player.color);
       text(20, 100, 40, "Poäng:"+ poang, "black");
