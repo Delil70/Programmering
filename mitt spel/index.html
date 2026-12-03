@@ -58,7 +58,7 @@
         player.x = 10;
       }
       // stoppar spelaren vid högerkanten 
-        if (player.x > totalWidth - 10) {
+        if (player.x > totalWidth - 10) { 
           player.x = totalWidth - 10;
         }
 
@@ -70,7 +70,7 @@
         if (player.y > totalHeight - 10) {
           player.y = totalHeight - 10;
         }
-        
+            //När du tar ett coin så ökar de med 1 poäng
         for (var i = 0; i < coins.length; i++) {
             circle(coins[i].x, coins[i].y, 10, "yellow");
             if( distance(player, coins[i]) < 20) {
@@ -78,7 +78,7 @@
               poang = poang + 1;
             }
 
-          }  
+          }  //Tappar liv om du nuddar en zombie 
           for (var i = 0; i < zombie.length; i++) {
             circle(zombie[i].x, zombie[i].y, 10, "red");
             if( distance(player, zombie[i]) < 20) {
