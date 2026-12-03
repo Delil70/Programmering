@@ -23,6 +23,7 @@
     var boostActive = false;
     var boostTimer = 0;
     
+    
 
     //placerar alla coins
     for (var i = 0; i < 10; i++) {
@@ -55,6 +56,43 @@
         text(700, 400, 50, "GAME OVER", "Black");
         return;
     }
+
+    // Ritar boodsten
+circle(speedBoost.x, speedBoost.y, 15, "pink");
+
+// Kontrollera om spelaren tar boosten
+if (distance(player, speedBoost) < 20 && !boostActive) {
+
+    boostActive = true;
+    boostTimer = 200;
+
+    // ny boost random plats
+    speedBoost.x = random(50, totalWidth - 50);
+    speedBoost.y = random(50, totalHeight - 50);
+}
+
+// Visa när boosten är aktiv
+if (boostActive) {
+    text(20, 250, 25, "SPEED BOOST!", "blue");
+}
+
+    // Speed Boost timer
+if (boostActive) {
+    boostTimer--;
+
+    if (boostTimer <= 0) {
+        boostActive = false;
+    }
+}
+
+// Bestämmer spelarens hastighet när jag tar boost
+var speed;
+
+if (boostActive) {
+    speed = 10;
+} else {
+    speed = 5;
+}
       
       
 
@@ -62,16 +100,16 @@
       // Hanterar rörelse av gubbe
       if (keyboard.left) 
       {
-       player.x = player.x - 5;
+       player.x = player.x - speed;
       }
       if (keyboard.right) {
-        player.x = player.x + 5;
+        player.x = player.x + speed;
       }
       if (keyboard.up) {
-        player.y = player.y - 5;
+        player.y = player.y - speed;
       }
       if (keyboard.down) {
-        player.y = player.y + 5;
+        player.y = player.y + speed;
       }
       // stoppar spelaren vid väntserkanten 
       if  (player.x < 10) {
