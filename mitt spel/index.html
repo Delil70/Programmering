@@ -16,6 +16,7 @@
     var zombie = [];
     var liv = 3;
     var gameOver = false;
+    var youWin = false;
     var speedBoost = {
     x: random(50, totalWidth - 50),
     y: random(50, totalHeight - 50)
@@ -35,7 +36,7 @@
     for (var i = 0; i < 10; i++) {
          zombie.push(
          {x: random(50, totalWidth - 50),y: random(50, totalHeight - 50),
-          speed: random(1, 4)
+          speed: random(1, 1)
          });
          
       
@@ -50,13 +51,26 @@
       if (liv <= 0) {
         gameOver = true;
     }
+      if (coins.length <= 0) { 
+        youWin = true;
+       
+
+}
      //  game over skrämen landar i  mitten 
     if (gameOver) {
         fill("red");
-        text(700, 400, 50, "GAME OVER", "Black");
+        text(700, 400, 50, "!GAME OVER!", "Black");
         return;
-    }
+    
+        
+}
 
+// När man har samlat alla coins så landar you win på skrämen 
+        if (youWin) {
+    fill("yellow");
+    text(700, 400, 50, "!YOU WIN!", "black");
+    return;
+}
     // Ritar boodsten
 circle(speedBoost.x, speedBoost.y, 15, "pink");
 
