@@ -23,7 +23,14 @@
       };
     var boostActive = false;
     var boostTimer = 0;
-    
+    var winSound = new Audio("win.mp3");
+    var loseSound = new Audio("lose.mp3");
+      
+    var winSoundPlayed = false;
+    var loseSoundPlayed = false;
+    var backgroundMusic = new Audio("music.mp3");
+    backgroundMusic.loop = true;
+    backgroundMusic.volume = 0.9;
     
 
     //placerar alla coins
@@ -36,7 +43,7 @@
     for (var i = 0; i < 10; i++) {
          zombie.push(
          {x: random(50, totalWidth - 50),y: random(50, totalHeight - 50),
-          speed: random(2, 5)
+          speed: random(1, 4)
          });
          
       
@@ -44,6 +51,10 @@
     
     //update körs varje bildruta
     function update() {
+  if (!gameOver && !youWin && backgroundMusic.paused) {
+    backgroundMusic.play();
+}
+
       //rectangle(0, 0, 800, 600, "red");
       fill("Green")
 
@@ -58,17 +69,31 @@
 }
      //  game over skrämen landar i  mitten 
     if (gameOver) {
-        fill("red");
-        text(600, 400, 50, "!GAME OVER!", "Black");
-        return;
-    
-        
+    backgroundMusic.pause();
+   
+    fill("red");
+    text(600, 400, 50, "!GAME OVER!", "Black");
+
+    if (!loseSoundPlayed) {
+        loseSound.play();
+        loseSoundPlayed = true;
+    }
+
+    return;
 }
 
 // När man har samlat alla coins så landar you win på skrämen 
-        if (youWin) {
+    if (youWin) {
+    backgroundMusic.pause();
+
     fill("yellow");
     text(700, 400, 50, "!YOU WIN!", "black");
+
+    if (!winSoundPlayed) {
+        winSound.play();
+        winSoundPlayed = true;
+    }
+
     return;
 }
     // Ritar boodsten
